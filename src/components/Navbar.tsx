@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import { NavLink } from '@/components/NavLink';
 import { useAuth } from '@/contexts/AuthContext';
 import { Briefcase, LogOut, User, Building2, Shield } from 'lucide-react';
 import {
@@ -28,6 +29,21 @@ export const Navbar = ({ onAuthClick }: NavbarProps) => {
     return '/candidate';
   };
 
+  const pageLinks = [
+    ['/jobs', 'Ажлын зарууд'],
+    ['/companies', 'Компаниуд'],
+    ['/pricing', 'Үнийн санал'],
+  ].map(([to, label]) => (
+    <NavLink
+      key={to}
+      to={to}
+      className="whitespace-nowrap py-3 text-sm font-medium hover:text-primary transition-colors"
+      activeClassName="text-primary"
+    >
+      {label}
+    </NavLink>
+  ));
+
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
@@ -37,15 +53,7 @@ export const Navbar = ({ onAuthClick }: NavbarProps) => {
             JobPortal.mn
           </Link>
           <div className="hidden md:flex items-center gap-6">
-            <Link to="/jobs" className="text-sm font-medium hover:text-primary transition-colors">
-              Ажлын зарууд
-            </Link>
-            <Link to="/companies" className="text-sm font-medium hover:text-primary transition-colors">
-              Компаниуд
-            </Link>
-            <Link to="/pricing" className="text-sm font-medium hover:text-primary transition-colors">
-              Үнийн санал
-            </Link>
+            {pageLinks}
           </div>
         </div>
         <div className="flex items-center gap-3">
@@ -54,7 +62,7 @@ export const Navbar = ({ onAuthClick }: NavbarProps) => {
               <DropdownMenuTrigger asChild>
                 <Button variant="secondary" className="gap-2">
                   <User className="h-4 w-4" />
-                  {user?.name}
+                  <span className="max-w-24 truncate sm:max-w-48">{user?.name}</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
@@ -74,11 +82,12 @@ export const Navbar = ({ onAuthClick }: NavbarProps) => {
             </DropdownMenu>
           ) : (
             <Button onClick={onAuthClick} variant="secondary" className="bg-white text-purple-600 hover:bg-white/90 font-semibold shadow-md">
-              Нэвтрэх / Бүртгүүлэх
+              Нэвтрэх<span className="hidden min-[360px]:inline"> / Бүртгүүлэх</span>
             </Button>
           )}
         </div>
       </div>
+      <div className="md:hidden border-t px-4 flex justify-between">{pageLinks}</div>
     </nav>
   );
 };

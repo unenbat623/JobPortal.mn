@@ -15,8 +15,8 @@ export const JobCard = ({ job }: JobCardProps) => {
   return (
     <Card className="hover:shadow-lg transition-all duration-300 cursor-pointer" onClick={() => navigate(`/jobs/${job.id}`)}>
       <CardHeader>
-        <div className="flex justify-between items-start mb-2">
-          <div className="flex gap-4">
+        <div className="flex flex-wrap justify-between items-start gap-2 mb-2">
+          <div className="flex min-w-0 flex-1 basis-48 gap-4">
             {job.logo && (
               <img
                 src={job.logo}
@@ -24,8 +24,8 @@ export const JobCard = ({ job }: JobCardProps) => {
                 className="w-12 h-12 rounded-lg object-cover shadow-sm"
               />
             )}
-            <div>
-              <CardTitle className="text-xl">{job.title}</CardTitle>
+            <div className="min-w-0">
+              <CardTitle className="text-xl break-words">{job.title}</CardTitle>
               <p
                 className="text-lg font-semibold text-primary hover:underline cursor-pointer"
                 onClick={(e) => {
@@ -37,7 +37,7 @@ export const JobCard = ({ job }: JobCardProps) => {
               </p>
             </div>
           </div>
-          <div className="flex flex-col items-end gap-1">
+          <div className="flex flex-wrap justify-end gap-1 min-[400px]:flex-col min-[400px]:items-end">
             <Badge variant="secondary">{job.category}</Badge>
             {isSampleJob(job) && <Badge variant="outline" className="whitespace-nowrap">Жишээ зар</Badge>}
           </div>

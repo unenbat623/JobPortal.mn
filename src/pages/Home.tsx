@@ -47,7 +47,7 @@ export default function Home() {
 
           {/* Search Box */}
           <div className="bg-card rounded-xl shadow-2xl p-6 space-y-4">
-            <div className="grid md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <Input
                 placeholder="Ажлын нэр, түлхүүр үг..."
                 value={searchTerm}
@@ -90,7 +90,7 @@ export default function Home() {
       {/* Stats Section */}
       <section className="py-12 bg-muted/30">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-3 gap-8 text-center">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div>
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary mb-4">
                 <Briefcase className="h-8 w-8" />
@@ -128,7 +128,7 @@ export default function Home() {
               Бүгдийг үзэх
             </Button>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {latestJobs.map((job) => (
               <JobCard key={job.id} job={job} />
             ))}

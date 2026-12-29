@@ -59,7 +59,7 @@ export default function JobDetails({ onAuthClick }: JobDetailsProps) {
 
         <Card className="mb-6">
           <CardHeader>
-            <div className="flex justify-between items-start">
+            <div className="flex flex-wrap justify-between items-start gap-3">
               <div>
                 <CardTitle className="text-3xl mb-2">{job.title}</CardTitle>
                 {isSampleJob(job) && <Badge variant="outline" className="mb-2">Жишээ зар</Badge>}

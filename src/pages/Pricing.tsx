@@ -19,11 +19,6 @@ export default function Pricing() {
     }
   };
 
-  const handleContactSubmit = () => {
-    toast.success(`${selectedPlan} пакетын талаар манай баг тантай удахгүй холбогдох болно!`);
-    setSelectedPlan(null);
-  };
-
   return (
     <div className="min-h-screen bg-background py-16">
       <div className="container mx-auto px-4 max-w-6xl">
@@ -119,36 +114,14 @@ export default function Pricing() {
         <Dialog open={!!selectedPlan} onOpenChange={() => setSelectedPlan(null)}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>{selectedPlan} пакет худалдан авах</DialogTitle>
+              <DialogTitle>{selectedPlan} пакет</DialogTitle>
               <DialogDescription>
-                Та {selectedPlan} пакетыг сонгосон байна. Манай борлуулалтын баг тантай холбогдож, төлбөрийн мэдээлэл болон нэмэлт дэлгэрэнгүй мэдээлэл өгөх болно.
+                Энэ бол туршилтын хувилбар тул багц худалдаалахгүй. Захиалга бүртгэгдэхгүй, төлбөр авахгүй.
               </DialogDescription>
             </DialogHeader>
-            <div className="space-y-4 py-4">
-              <div className="space-y-2">
-                <h4 className="font-semibold">Холбогдох мэдээлэл:</h4>
-                <p className="text-sm text-muted-foreground">
-                  📧 И-мэйл: <a href="mailto:sales@jobportal.mn" className="text-primary hover:underline">sales@jobportal.mn</a>
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  📞 Утас: +976 7000-0000
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  ⏰ Ажлын цаг: Даваа-Баасан 09:00-18:00
-                </p>
-              </div>
-              <div className="bg-muted p-4 rounded-lg">
-                <p className="text-sm">
-                  Манай баг 24 цагийн дотор тантай холбогдож, төлбөрийн нэхэмжлэх болон бүртгэлийн мэдээллийг илгээх болно.
-                </p>
-              </div>
-            </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setSelectedPlan(null)}>
-                Болих
-              </Button>
-              <Button onClick={handleContactSubmit}>
-                Баталгаажуулах
+              <Button onClick={() => setSelectedPlan(null)}>
+                Ойлголоо
               </Button>
             </DialogFooter>
           </DialogContent>

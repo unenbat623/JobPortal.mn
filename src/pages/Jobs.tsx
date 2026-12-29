@@ -45,7 +45,7 @@ export default function Jobs() {
       <div className="container mx-auto px-4">
         <h1 className="text-4xl font-bold mb-8">Ажлын зарууд</h1>
         
-        <div className="grid lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Filters Sidebar */}
           <div className="lg:col-span-1 space-y-6">
             <div className="bg-card rounded-lg p-6 shadow-sm border space-y-6">
@@ -144,7 +144,7 @@ export default function Jobs() {
                 <p className="text-sm text-muted-foreground mt-2">Шүүлтүүрээ өөрчилж дахин оролдоно уу</p>
               </div>
             ) : (
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {filteredJobs.map((job) => (
                   <JobCard key={job.id} job={job} />
                 ))}
