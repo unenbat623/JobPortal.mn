@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Search, Building2, Users, Briefcase } from 'lucide-react';
+import { Search, Building2, LayoutGrid, Briefcase } from 'lucide-react';
 import { JobCard } from '@/components/JobCard';
 import { useJobs } from '@/contexts/JobContext';
 
@@ -22,14 +22,15 @@ export default function Home() {
     navigate(`/jobs?${params.toString()}`);
   };
 
-  const latestJobs = jobs.filter(job => job.status === 'approved').slice(0, 6);
+  const approvedJobs = jobs.filter(job => job.status === 'approved');
+  const latestJobs = approvedJobs.slice(0, 6);
 
   const companies = [
-    { name: 'LendMN', logo: '🏦' },
-    { name: 'Tiger Finance', logo: '🐅' },
-    { name: 'Таван Богд', logo: '⛰️' },
-    { name: 'AND Systems', logo: '💻' },
-    { name: 'G-Mobile', logo: '📱' },
+    { name: 'Цэнхэр Дусал Финтек', logo: '🏦' },
+    { name: 'Гурван Зул Санхүү', logo: '🪔' },
+    { name: 'Алтан Унжлага Групп', logo: '🏗️' },
+    { name: 'Кодын Үүр Системс', logo: '💻' },
+    { name: 'Тэнгэрийн Утас', logo: '📱' },
   ];
 
   return (
@@ -38,10 +39,10 @@ export default function Home() {
       <section className="relative py-20 px-4" style={{ background: 'var(--hero-gradient)' }}>
         <div className="container mx-auto max-w-4xl text-center">
           <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-            Монголын хамгийн том ажлын сан
+            Монголын ажлын сан
           </h1>
           <p className="text-xl text-white/90 mb-12">
-            Мянга мянган ажлын зар. Таны мөрөөдлийн ажил энд байна.
+            Ажлаа хот, ангилал, цалингаар нь хялбар хайгаарай.
           </p>
 
           {/* Search Box */}
@@ -94,22 +95,22 @@ export default function Home() {
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary mb-4">
                 <Briefcase className="h-8 w-8" />
               </div>
-              <h3 className="text-3xl font-bold mb-2">{jobs.filter(j => j.status === 'approved').length}+</h3>
-              <p className="text-muted-foreground">Идэвхтэй ажлын зар</p>
+              <h3 className="text-3xl font-bold mb-2">{approvedJobs.length}</h3>
+              <p className="text-muted-foreground">Ажлын зар</p>
             </div>
             <div>
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent/10 text-accent mb-4">
                 <Building2 className="h-8 w-8" />
               </div>
-              <h3 className="text-3xl font-bold mb-2">500+</h3>
+              <h3 className="text-3xl font-bold mb-2">{new Set(approvedJobs.map(j => j.company)).size}</h3>
               <p className="text-muted-foreground">Компани</p>
             </div>
             <div>
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary mb-4">
-                <Users className="h-8 w-8" />
+                <LayoutGrid className="h-8 w-8" />
               </div>
-              <h3 className="text-3xl font-bold mb-2">10,000+</h3>
-              <p className="text-muted-foreground">Ажил хайгч</p>
+              <h3 className="text-3xl font-bold mb-2">{new Set(approvedJobs.map(j => j.category)).size}</h3>
+              <p className="text-muted-foreground">Ангилал</p>
             </div>
           </div>
         </div>
@@ -139,8 +140,8 @@ export default function Home() {
       <section className="py-16 px-4 bg-muted/30">
         <div className="container mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-2">Тэргүүлэгч компаниуд</h2>
-            <p className="text-muted-foreground">Монголын шилдэг компаниудын ажлын зар</p>
+            <h2 className="text-3xl font-bold mb-2">Жишээ компаниуд</h2>
+            <p className="text-muted-foreground">Сайтын боломжийг харуулах зохиомол нэрс</p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
             {companies.map((company) => (
@@ -161,7 +162,7 @@ export default function Home() {
         <div className="container mx-auto max-w-3xl text-center text-white">
           <h2 className="text-4xl font-bold mb-6">Та ажил олгогч уу?</h2>
           <p className="text-xl mb-8 text-white/90">
-            Монголын мянга мянган ажил хайгчдад хүрч, шилдэг ажилчдыг олоорой
+            Зараа нийтэлж, ирсэн анкетуудаа нэг дороос хараарай
           </p>
           <Button size="lg" variant="secondary" onClick={() => navigate('/pricing')}>
             Ажлын зар нийтлэх

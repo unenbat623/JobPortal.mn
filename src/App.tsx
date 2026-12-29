@@ -33,6 +33,9 @@ const App = () => {
             <Sonner />
             <BrowserRouter>
               <Navbar onAuthClick={() => setAuthModalOpen(true)} />
+              <p role="note" className="bg-amber-100 px-4 py-2 text-center text-sm text-amber-950">
+                Туршилтын хувилбар: компани, зар, үнэлгээ бүгд <strong>жишээ</strong>. Анкет, захиалга хаашаа ч илгээгдэхгүй.
+              </p>
               <AuthModal open={authModalOpen} onOpenChange={setAuthModalOpen} />
               <Routes>
                 <Route path="/" element={<Home />} />

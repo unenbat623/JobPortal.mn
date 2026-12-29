@@ -1,11 +1,11 @@
-import { useParams, useNavigate } from 'react-router-dom';
+import { Navigate, useParams, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Progress } from '@/components/ui/progress';
-import { Building2, MapPin, Users, Globe, Star, Briefcase } from 'lucide-react';
+import { Building2, MapPin, Users, Star, Briefcase } from 'lucide-react';
 import { useJobs } from '@/contexts/JobContext';
 
 interface Company {
@@ -16,7 +16,6 @@ interface Company {
   industry: string;
   size: string;
   location: string;
-  website: string;
   founded: string;
   rating: number;
   totalReviews: number;
@@ -37,75 +36,70 @@ interface Review {
 }
 
 const companies: Record<string, Company> = {
-  'lendmn': {
-    id: 'lendmn',
-    name: 'LendMN',
-    logo: 'LM',
-    description: 'LendMN нь Монголын санхүүгийн салбарын тэргүүлэгч компани бөгөөд олон нийтэд зээл, санхүүгийн үйлчилгээ үзүүлдэг. Бид технологи, инновацид тулгуурласан шийдлүүдээр хэрэглэгчдэд хялбар, найдвартай үйлчилгээ санал болгодог.',
+  'цэнхэр-дусал-финтек': {
+    id: 'цэнхэр-дусал-финтек',
+    name: 'Цэнхэр Дусал Финтек',
+    logo: 'ЦД',
+    description: 'Цэнхэр Дусал Финтек нь Монголын санхүүгийн салбарын тэргүүлэгч компани бөгөөд олон нийтэд зээл, санхүүгийн үйлчилгээ үзүүлдэг. Бид технологи, инновацид тулгуурласан шийдлүүдээр хэрэглэгчдэд хялбар, найдвартай үйлчилгээ санал болгодог.',
     industry: 'Санхүү/Зээл',
     size: '100-200 ажилтан',
     location: 'Улаанбаатар, Монгол',
-    website: 'www.lendmn.mn',
     founded: '2015',
     rating: 4.5,
     totalReviews: 47,
     benefits: ['Эрүүл мэндийн даатгал', 'Урамшуулал, шагнал', 'Гадаад сургалт', 'Уян хатан цагийн хуваарь', 'Хамт олны арга хэмжээ'],
     culture: 'Бид залуу, эрч хүчтэй баг бөгөөд инновацид нээлттэй орчинг бүрдүүлдэг. Ажилтан бүрийн санаа бодлыг үнэлж, хамтын ажиллагааг дэмждэг.'
   },
-  'tiger-finance': {
-    id: 'tiger-finance',
-    name: 'Tiger Finance',
-    logo: 'TF',
-    description: 'Tiger Finance нь санхүүгийн зөвлөгөө, хөрөнгө оруулалтын үйлчилгээ үзүүлдэг байгууллага юм. Бид хувь хүн болон байгууллагуудад мэргэжлийн санхүүгийн шийдэл санал болгодог.',
+  'гурван-зул-санхүү': {
+    id: 'гурван-зул-санхүү',
+    name: 'Гурван Зул Санхүү',
+    logo: 'ГЗ',
+    description: 'Гурван Зул Санхүү нь санхүүгийн зөвлөгөө, хөрөнгө оруулалтын үйлчилгээ үзүүлдэг байгууллага юм. Бид хувь хүн болон байгууллагуудад мэргэжлийн санхүүгийн шийдэл санал болгодог.',
     industry: 'Санхүү/Хөрөнгө оруулалт',
     size: '50-100 ажилтан',
     location: 'Улаанбаатар, Монгол',
-    website: 'www.tigerfinance.mn',
     founded: '2018',
     rating: 4.2,
     totalReviews: 32,
     benefits: ['Эрүүл мэндийн даатгал', 'Ажлын гүйцэтгэлийн урамшуулал', 'Мэргэжлийн хөгжил', 'Амралтын нэмэгдэл өдөр'],
     culture: 'Бид мэргэжлийн, найрсаг орчинг бүрдүүлж, ажилтан бүрийн хувийн хөгжилд анхаарч ажилладаг.'
   },
-  'tavan-bogd': {
-    id: 'tavan-bogd',
-    name: 'Таван Богд',
-    logo: 'ТБ',
-    description: 'Таван Богд групп нь үл хөдлөх хөрөнгө, барилга, зочид буудлын чиглэлээр үйл ажиллагаа явуулдаг томоохон групп компани юм.',
+  'алтан-унжлага-групп': {
+    id: 'алтан-унжлага-групп',
+    name: 'Алтан Унжлага Групп',
+    logo: 'АУ',
+    description: 'Алтан Унжлага Групп нь үл хөдлөх хөрөнгө, барилга, зочид буудлын чиглэлээр үйл ажиллагаа явуулдаг томоохон групп компани юм.',
     industry: 'Үл хөдлөх хөрөнгө/Барилга',
     size: '200+ ажилтан',
     location: 'Улаанбаатар, Монгол',
-    website: 'www.tavanbogd.mn',
     founded: '2005',
     rating: 4.3,
     totalReviews: 68,
     benefits: ['Эрүүл мэндийн даатгал', 'Тээврийн зардал', 'Сургалт хөгжил', 'Амралтын байр', 'Урамшуулалын систем'],
     culture: 'Тогтвортой хөгжилд чиглэсэн, ажилтнуудаа хөгжүүлэхэд анхаардаг, уламжлалт үнэт зүйлтэй компани.'
   },
-  'and-systems': {
-    id: 'and-systems',
-    name: 'AND Systems',
-    logo: 'AS',
-    description: 'AND Systems нь програм хангамж хөгжүүлэлт, системийн интеграци, IT зөвлөгөө үзүүлдэг технологийн компани юм. Бид олон улсын жишгийн шийдлүүдийг санал болгодог.',
+  'кодын-үүр-системс': {
+    id: 'кодын-үүр-системс',
+    name: 'Кодын Үүр Системс',
+    logo: 'КҮ',
+    description: 'Кодын Үүр Системс нь програм хангамж хөгжүүлэлт, системийн интеграци, IT зөвлөгөө үзүүлдэг технологийн компани юм. Бид олон улсын жишгийн шийдлүүдийг санал болгодог.',
     industry: 'IT/Програм хангамж',
     size: '50-100 ажилтан',
     location: 'Улаанбаатар, Монгол',
-    website: 'www.andsystems.mn',
     founded: '2012',
     rating: 4.6,
     totalReviews: 54,
     benefits: ['Уян хатан цагийн хуваарь', 'Гэрээс ажиллах', 'Технологийн сургалт', 'Гадаад командировк', 'Эрүүл мэндийн даатгал'],
     culture: 'Технологи, инновацид дурлах багийнхан. Суралцах, туршиж үзэх, өөрийгөө хөгжүүлэх боломжоор дүүрэн.'
   },
-  'g-mobile': {
-    id: 'g-mobile',
-    name: 'G-Mobile',
-    logo: 'GM',
-    description: 'G-Mobile нь Монголын тэргүүлэгч утасны операторын компани бөгөөд олон сая хэрэглэгчдэд үйлчилгээ үзүүлж байна.',
+  'тэнгэрийн-утас': {
+    id: 'тэнгэрийн-утас',
+    name: 'Тэнгэрийн Утас',
+    logo: 'ТУ',
+    description: 'Тэнгэрийн Утас нь Монголын тэргүүлэгч утасны операторын компани бөгөөд олон сая хэрэглэгчдэд үйлчилгээ үзүүлж байна.',
     industry: 'Телекомуникаци',
     size: '500+ ажилтан',
     location: 'Улаанбаатар, Монгол',
-    website: 'www.gmobile.mn',
     founded: '2006',
     rating: 4.1,
     totalReviews: 89,
@@ -115,7 +109,7 @@ const companies: Record<string, Company> = {
 };
 
 const reviews: Record<string, Review[]> = {
-  'lendmn': [
+  'цэнхэр-дусал-финтек': [
     {
       id: '1',
       author: 'Б.Болд',
@@ -139,7 +133,7 @@ const reviews: Record<string, Review[]> = {
       helpful: 8
     }
   ],
-  'tiger-finance': [
+  'гурван-зул-санхүү': [
     {
       id: '1',
       author: 'Д.Мөнхбат',
@@ -152,7 +146,7 @@ const reviews: Record<string, Review[]> = {
       helpful: 6
     }
   ],
-  'tavan-bogd': [
+  'алтан-унжлага-групп': [
     {
       id: '1',
       author: 'Ц.Оюунаа',
@@ -165,7 +159,7 @@ const reviews: Record<string, Review[]> = {
       helpful: 10
     }
   ],
-  'and-systems': [
+  'кодын-үүр-системс': [
     {
       id: '1',
       author: 'Г.Батбаяр',
@@ -178,7 +172,7 @@ const reviews: Record<string, Review[]> = {
       helpful: 15
     }
   ],
-  'g-mobile': [
+  'тэнгэрийн-утас': [
     {
       id: '1',
       author: 'П.Ганзориг',
@@ -203,6 +197,10 @@ export default function CompanyProfile() {
   const companyJobs = jobs.filter(job => 
     job.company.toLowerCase().replace(/\s/g, '-') === companyId?.toLowerCase().replace(/\s/g, '-')
   );
+
+  if (!company && companyJobs.length > 0) {
+    return <Navigate to={`/jobs?search=${encodeURIComponent(companyJobs[0].company)}`} replace />;
+  }
 
   if (!company) {
     return (
@@ -244,6 +242,7 @@ export default function CompanyProfile() {
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
                   <div>
                     <h1 className="text-3xl font-bold mb-2">{company.name}</h1>
+                    <Badge variant="outline" className="mb-2">Жишээ компани</Badge>
                     <div className="flex items-center gap-2 mb-3">
                       <div className="flex items-center gap-1">
                         <Star className="h-5 w-5 fill-yellow-400 text-yellow-400" />
@@ -271,12 +270,6 @@ export default function CompanyProfile() {
                   <div className="flex items-center gap-2">
                     <Building2 className="h-4 w-4 text-muted-foreground" />
                     <span>Үүсгэн байгуулагдсан: {company.founded}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Globe className="h-4 w-4 text-muted-foreground" />
-                    <a href={`https://${company.website}`} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
-                      {company.website}
-                    </a>
                   </div>
                 </div>
               </div>

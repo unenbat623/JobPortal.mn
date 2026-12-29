@@ -2,7 +2,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { useJobs } from '@/contexts/JobContext';
+import { isSampleJob, useJobs } from '@/contexts/JobContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { MapPin, DollarSign, Briefcase, Building2, Calendar, CheckCircle2 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -45,7 +45,7 @@ export default function JobDetails({ onAuthClick }: JobDetailsProps) {
 
     applyToJob(job.id, user.id);
     setHasApplied(true);
-    toast.success('Анкет амжилттай илгээгдлээ!');
+    toast.success('Туршилтын анкет хадгалагдлаа. Компанид очихгүй.');
   };
 
   const isApplied = hasApplied || (user && job.applicants.includes(user.id));
@@ -62,6 +62,7 @@ export default function JobDetails({ onAuthClick }: JobDetailsProps) {
             <div className="flex justify-between items-start">
               <div>
                 <CardTitle className="text-3xl mb-2">{job.title}</CardTitle>
+                {isSampleJob(job) && <Badge variant="outline" className="mb-2">Жишээ зар</Badge>}
                 <div 
                   className="flex items-center gap-2 text-xl text-primary font-semibold mb-4 cursor-pointer hover:underline"
                   onClick={() => navigate(`/company/${job.company.toLowerCase().replace(/\s/g, '-')}`)}
@@ -129,7 +130,7 @@ export default function JobDetails({ onAuthClick }: JobDetailsProps) {
               {isApplied ? (
                 <Button size="lg" className="w-full" disabled>
                   <CheckCircle2 className="mr-2 h-5 w-5" />
-                  Анкет илгээгдсэн
+                  Туршилтын анкет хадгалагдсан
                 </Button>
               ) : (
                 <Button size="lg" className="w-full" onClick={handleApply}>

@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
-import { Job } from '@/contexts/JobContext';
+import { isSampleJob, Job } from '@/contexts/JobContext';
 
 interface JobCardProps {
   job: Job;
@@ -37,7 +37,10 @@ export const JobCard = ({ job }: JobCardProps) => {
               </p>
             </div>
           </div>
-          <Badge variant="secondary">{job.category}</Badge>
+          <div className="flex flex-col items-end gap-1">
+            <Badge variant="secondary">{job.category}</Badge>
+            {isSampleJob(job) && <Badge variant="outline" className="whitespace-nowrap">Жишээ зар</Badge>}
+          </div>
         </div>
       </CardHeader>
       <CardContent>

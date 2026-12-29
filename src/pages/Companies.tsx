@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useJobs } from '@/contexts/JobContext';
+import { isSampleJob, useJobs } from '@/contexts/JobContext';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -12,6 +12,7 @@ interface Company {
     location: string;
     jobCount: number;
     categories: string[];
+    isSample: boolean;
 }
 
 export default function Companies() {
@@ -39,6 +40,7 @@ export default function Companies() {
                     location: job.location,
                     jobCount: 1,
                     categories: [job.category],
+                    isSample: isSampleJob(job),
                 });
             }
         });
@@ -59,8 +61,8 @@ export default function Companies() {
     }, [companies, searchQuery]);
 
     const handleCompanyClick = (companyName: string) => {
-        // Navigate to jobs page with company filter
-        navigate(`/jobs?company=${encodeURIComponent(companyName)}`);
+        // Navigate to jobs page searching for the company
+        navigate(`/jobs?search=${encodeURIComponent(companyName)}`);
     };
 
     return (
@@ -130,6 +132,7 @@ export default function Companies() {
 
                                     {/* Categories */}
                                     <div className="flex flex-wrap gap-2">
+                                        {company.isSample && <Badge variant="outline" className="text-xs">Жишээ компани</Badge>}
                                         {company.categories.slice(0, 3).map((category) => (
                                             <Badge key={category} variant="secondary" className="text-xs">
                                                 {category}
