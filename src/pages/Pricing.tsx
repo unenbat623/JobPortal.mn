@@ -106,7 +106,7 @@ export default function Pricing() {
           </Card>
 
           <p className="mt-8 text-muted-foreground">
-            Асуулт байвал <a href="mailto:support@jobportal.mn" className="text-primary hover:underline">support@jobportal.mn</a> хаягаар холбогдоно уу
+            Асуулт байвал <a href="mailto:batbaatarunenbat20@gmail.com" className="text-primary hover:underline">batbaatarunenbat20@gmail.com</a> хаягаар холбогдоно уу
           </p>
         </div>
 
